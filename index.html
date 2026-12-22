@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#5865f2">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>Чатик P2P</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="i-photo" viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 14c1.66 0 2.99-1.34 2.99-3L15 5c0-1.66-1.34-3-3-3S9 3.34 9 5v6c0 1.66 1.34 3 3 3zm5.3-3c0 3-2.54 5.1-5.3 5.1S6.7 14 6.7 11H5c0 3.41 2.72 6.23 6 6.72V21h2v-3.28c3.28-.48 6-3.3 6-6.72h-1.7z"/></symbol>
+    <symbol id="i-delete" viewBox="0 0 24 24"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.89 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><path d="M12 8c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm0 2c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zm0 6c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></symbol>
+    <symbol id="i-install" viewBox="0 0 24 24"><path d="M17 1.01L7 1c-1.1 0-2 .9-2 2v18c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V3c0-1.1-.9-1.99-2-1.99zM17 19H7V5h10v14zm-1-6h-3V8h-2v5H8l4 4 4-4z"/></symbol>
+  </svg>
+
+  <section id="setup" class="setup" hidden>
+    <form id="setup-form" class="card" novalidate>
+      <img src="icons/icon-192.png" alt="" class="logo" width="72" height="72">
+      <h1>Чатик P2P</h1>
+      <p class="lead">Без сервера: переписка хранится только на ваших телефонах и идёт напрямую между ними.</p>
+      <label for="name-input">Как вас зовут</label>
+      <input id="name-input" autocomplete="nickname" maxlength="32">
+      <label for="code-input">Код чата</label>
+      <div class="code-row">
+        <input id="code-input" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64">
+        <button id="new-code-button" type="button" class="secondary">Новый</button>
+      </div>
+      <p class="note">Нажмите «Новый», войдите и отправьте другу ссылку-приглашение из меню чата. Кто знает код, тот в чате.</p>
+      <button type="submit" class="primary">Войти</button>
+      <p id="setup-error" class="error" hidden></p>
+    </form>
+  </section>
+
+  <section id="chat" class="chat" hidden>
+    <header class="topbar">
+      <img src="icons/icon-192.png" alt="" class="avatar" width="40" height="40">
+      <div class="title">
+        <strong>Чатик P2P</strong>
+        <span id="status">подключение…</span>
+      </div>
+      <button id="notify-button" class="icon-button" type="button" title="Уведомления, пока чат открыт" hidden>
+        <svg class="icon"><use href="#i-bell"/></svg>
+      </button>
+      <button id="menu-button" class="icon-button" type="button" title="Меню" aria-haspopup="menu">
+        <svg class="icon"><use href="#i-more"/></svg>
+      </button>
+      <div id="menu" class="menu" role="menu" hidden>
+        <button id="invite-button" type="button" role="menuitem">Пригласить друга</button>
+        <button id="leave-button" type="button" role="menuitem">Выйти из чата</button>
+      </div>
+    </header>
+    <div id="hint" class="hint" hidden></div>
+    <main id="messages" class="messages"></main>
+    <footer class="composer">
+      <div id="compose-row" class="compose-row">
+        <button id="photo-button" class="icon-button" type="button" title="Фото">
+          <svg class="icon"><use href="#i-photo"/></svg>
+        </button>
+        <input id="photo-input" type="file" accept="image/*" hidden>
+        <textarea id="text-input" rows="1" maxlength="4000" placeholder="Сообщение"></textarea>
+        <button id="send-button" class="round" type="button" title="Отправить" hidden>
+          <svg class="icon"><use href="#i-send"/></svg>
+        </button>
+        <button id="mic-button" class="round" type="button" title="Голосовое сообщение">
+          <svg class="icon"><use href="#i-mic"/></svg>
+        </button>
+      </div>
+      <div id="record-row" class="compose-row recording" hidden>
+        <button id="record-cancel" class="icon-button" type="button" title="Отменить">
+          <svg class="icon"><use href="#i-delete"/></svg>
+        </button>
+        <span class="rec-dot"></span>
+        <span id="record-time">0:00</span>
+        <span class="rec-label">Идёт запись</span>
+        <button id="record-send" class="round" type="button" title="Отправить">
+          <svg class="icon"><use href="#i-send"/></svg>
+        </button>
+      </div>
+    </footer>
+  </section>
+
+  <div id="viewer" class="viewer" hidden><img alt="Фото"></div>
+  <div id="toast" class="toast" hidden></div>
+</body>
+</html>

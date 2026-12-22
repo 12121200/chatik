@@ -1,0 +1,17 @@
+{
+  "id": "./",
+  "name": "Чатик P2P",
+  "short_name": "Чатик P2P",
+  "description": "Чат для друзей без сервера: переписка только на телефонах.",
+  "lang": "ru",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#e7ebf3",
+  "theme_color": "#5865f2",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
